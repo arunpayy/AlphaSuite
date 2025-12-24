@@ -1,0 +1,10 @@
+{
+    "swing_length": 5,
+    "risk_per_trade_pct": 0.02,
+    "atr_period": 14,
+    "initial_stop_atr_multiplier": 1.5,
+    "trailing_stop_atr_multiplier": 2.5,
+    "vwap_length": 20,
+    "disable_inner_parallelism": false,
+    "ratios_annualized": true
+}

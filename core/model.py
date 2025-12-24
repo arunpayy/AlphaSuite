@@ -267,6 +267,7 @@ class Company(Base):
     # Relationships
     financials = relationship("Financials", back_populates="company")
     price_histories = relationship("PriceHistory", back_populates="company")
+    intraday_price_histories = relationship("IntradayPriceHistory", back_populates="company") # Correct location
     officers = relationship("CompanyOfficer", back_populates="company")
     upgrades_downgrades = relationship("UpgradeDowngrade", back_populates="company")
     institutional_holdings = relationship("InstitutionalHolding", back_populates="company")
@@ -299,6 +300,26 @@ class PriceHistory(Base):
     )
     # Relationships
     company = relationship("Company", back_populates="price_histories")
+
+class IntradayPriceHistory(Base):
+    __tablename__ = "price_history_intraday"
+    id = Column(Integer, Sequence('price_history_intraday_id_seq', start=1, increment=1), primary_key=True)
+    company_id = Column(Integer, ForeignKey("company.id"))
+    date = Column(DateTime, index=True) # DateTime for intraday precision
+    interval = Column(String(10), nullable=False) # e.g. "1m", "5m"
+    open = Column(Float)
+    high = Column(Float)
+    low = Column(Float)
+    close = Column(Float)
+    volume = Column(BigInteger)
+    
+    # Define unique constraint
+    __table_args__ = (
+        UniqueConstraint('company_id', 'date', 'interval', name='uq_company_id_date_interval'),
+    )
+    # Relationships
+    company = relationship("Company", back_populates="intraday_price_histories")
+
 
 
 class Financials(Base):
